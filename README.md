@@ -1,133 +1,32 @@
-# 🎯 Number Guessing Game (C++)
+# C++ Number Guessing Game
 
-A fun and interactive **console-based number guessing game** implemented in modern C++. Ideal for beginners to learn random number generation, loops, conditionals, input validation, and basic game logic.
+An interactive terminal game with difficulty selection and persistent successful-round results.
 
----
+## Requirements
 
-## 📋 Table of Contents
+A C++ compiler, such as g++ with C++11 or later.
 
-1. [Overview](#overview)  
-2. [Features](#features)  
-3. [Tech Stack & Requirements](#tech-stack--requirements)  
-4. [Installation & Build](#installation--build)  
-5. [Usage Examples](#usage-examples)  
-6. [Code Structure](#code-structure)  
-7. [Extendability Ideas](#extendability-ideas)  
-8. [Contributing](#contributing)  
-9. [License](#license)
-
----
-
-## 💡 Overview
-
-This CLI game randomly selects a number (e.g., between 1–100) and challenges the player to guess it within a limited number of attempts. Feedback is provided after each guess ("too high"/"too low") to guide the player. A classic exercise to practice foundational C++ concepts. :contentReference[oaicite:1]{index=1}
-
----
-
-## ✅ Features
-
-- 🎲 Random number generation using `rand()` seeded with current time  
-- ⏱‍♂️ Difficulty levels offering different attempt limits (e.g., Easy/Medium/Hard)  
-- 🔁 Feedback loop: informs player if guess is too high or too low  
-- 🧮 Input validation to handle non-numeric user entries  
-- 👏 Win/lose messages, with option to replay  
-- 🏅 Tracks and displays total wins and losses in a session
-
----
-
-## 🛠️ Tech Stack & Requirements
-
-- **C++11+** compatible compiler (`g++`, `clang++`, or MSVC)  
-- Standard Headers:
-  - `<iostream>` for I/O  
-  - `<cstdlib>` and `<ctime>` for randomization  
-  - `<limits>` for input validation
-
----
-
-## ⚙️ Installation & Build
-
-Clone the repository and compile:
+## Getting started
 
 ```bash
-git clone https://github.com/MisaghMomeniB/Number-Guessing-Game-Cpp.git
-cd Number-Guessing-Game-Cpp
-g++ -std=c++11 -o guess_game main.cpp
-````
-
-Or, if using CMake:
-
-```bash
-mkdir build && cd build
-cmake ..
-make
+git clone https://github.com/MisaghMomeniB/number-guessing-game-cpp.git
+cd number-guessing-game-cpp
+g++ -std=c++11 src/main.cpp -o guessing-game
+./guessing-game
 ```
 
----
+## Features and usage
 
-## 🚀 Usage Examples
+Select Easy (1–50, 7 attempts), Medium (1–100, 10 attempts), or Hard (1–200, 15 attempts). Enter guesses and follow higher/lower hints. Enter 0 to leave a round; choose y to replay.
 
-Run the game with:
+## Project structure
 
-```bash
-./guess_game
-```
+src/main.cpp — game loop, difficulty, input handling and result storage; game_results.txt — generated successful-round log.
 
-Typical session flow:
+## Limitations and operational notes
 
-```
-Welcome to the Number Guessing Game!
-Choose difficulty (1=Easy, 2=Medium, 3=Hard): 2
-I'm thinking of a number between 1 and 100. You have 7 guesses.
+Randomness uses rand seeded with time; it is appropriate for a game, not security. Results are appended in the working directory.
 
-Enter your guess: 50
-Too high! 6 guesses left.
-...
-Congratulations! You guessed the number in 5 attempts.
-Play again? (y/n): y
-```
+## Contributing
 
-Tracks and displays the session's win/loss record upon exit.
-
----
-
-## 📁 Code Structure
-
-```
-Number-Guessing-Game-Cpp/
-└── main.cpp        # Game logic, RNG, input loop, and scoring
-```
-
-Key components:
-
-* RNG seeded with `time(0)`
-* Difficulty-level selection setting guess limits
-* Input validation using `cin.clear()` and `cin.ignore()`
-* Loop controlling guesses with feedback and replay option
-
----
-
-## 💡 Extendability Ideas
-
-* 🔧 Add customizable range or difficulty command-line flags
-* ⏳ Integrate timer to track completion time
-* 🗃 Maintain user-specific high scores (file I/O)
-* 🎨 Add ASCII art or colorful output to enhance UX
-* 🧪 Add unit tests with frameworks like Catch2
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! To add features or enhancements:
-
-1. Fork the repository
-2. Create a feature branch (e.g., `feature/highscores`)
-3. Document and comment your code
-4. Submit a Pull Request for review
-
----
-
-## 📄 License
-
-Released under the **MIT License** — see `LICENSE` for full details.
+Open an issue with reproduction steps or submit a focused pull request describing the change and how it was validated. Follow the repository's existing licensing terms.
